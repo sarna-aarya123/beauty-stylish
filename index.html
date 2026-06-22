@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Stylish | Natural Makeup Studio — Naperville, IL</title>
+  <meta name="description" content="Beauty Stylish by Donya Askari — natural makeup studio in downtown Naperville, IL. Soft contour, highlight, and natural lashes. 5.0 stars on Booksy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush:      #f2c4c4;
+      --blush-deep: #e8a0a0;
+      --blush-pale: #fdf0f0;
+      --cream:      #fffaf8;
+      --rose-text:  #8b4a52;
+      --dark:       #3a2a2a;
+      --mid:        #7a6060;
+      --white:      #ffffff;
+      --shadow:     0 4px 24px rgba(139,74,82,.10);
+      --radius:     12px;
+      --transition: .3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      color: var(--dark);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.25; }
+
+    img { display: block; width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ── Nav ──────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      background: rgba(255,250,248,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(242,196,196,.3);
+      transition: box-shadow var(--transition);
+    }
+
+    nav.scrolled { box-shadow: var(--shadow); }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--rose-text);
+      letter-spacing: .03em;
+    }
+
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+
+    .nav-links a {
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--rose-text); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--rose-text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100svh;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #f7d6d6 0%, #fce8e8 45%, #fffaf8 100%);
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .35;
+      filter: blur(60px);
+    }
+
+    .hero-blob-1 { width: 480px; height: 480px; background: #f2c4c4; top: -120px; right: -80px; }
+    .hero-blob-2 { width: 320px; height: 320px; background: #e8c8d8; bottom: 40px; left: -60px; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 1.5rem;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--rose-text);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      color: var(--dark);
+      margin-bottom: .85rem;
+      font-style: italic;
+    }
+
+    .hero-title span { font-style: normal; }
+
+    .hero-sub {
+      font-size: clamp(.95rem, 2.2vw, 1.15rem);
+      color: var(--mid);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto 2.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .85rem 2.2rem;
+      border-radius: 50px;
+      font-size: .875rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--rose-text);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(139,74,82,.30);
+    }
+
+    .btn-primary:hover {
+      background: #7a3d45;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(139,74,82,.38);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: var(--mid);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .7;
+      animation: bounce 2.4s ease-in-out infinite;
+    }
+
+    .hero-scroll svg { width: 18px; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── Section Shared ───────────────────────────── */
+    section { padding: 5rem 1.5rem; }
+
+    .section-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+      margin-bottom: .6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--mid);
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-center { text-align: center; }
+
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    /* ── Services ─────────────────────────────────── */
+    #services { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .service-card {
+      background: var(--blush-pale);
+      border: 1px solid rgba(242,196,196,.5);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+    .service-icon {
+      width: 46px; height: 46px;
+      background: var(--blush);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .service-icon svg { width: 22px; height: 22px; color: var(--rose-text); }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: .4rem;
+    }
+
+    .service-desc {
+      font-size: .88rem;
+      color: var(--mid);
+      margin-bottom: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .service-meta {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+
+    .service-price {
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--rose-text);
+      background: var(--white);
+      display: inline-block;
+      padding: .28rem .85rem;
+      border-radius: 50px;
+      border: 1px solid var(--blush);
+    }
+
+    .service-duration {
+      font-size: .78rem;
+      color: var(--mid);
+      font-weight: 300;
+    }
+
+    /* ── About ────────────────────────────────────── */
+    #about { background: var(--blush-pale); }
+
+    .about-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-inner .section-title { margin-bottom: 1.4rem; }
+
+    .about-inner p {
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .about-inner p strong { color: var(--dark); font-weight: 700; }
+
+    .about-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--rose-text);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: .3rem;
+    }
+
+    /* ── Instagram ────────────────────────────────── */
+    #instagram { background: var(--white); }
+
+    .insta-card {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--blush-pale);
+      border: 1px solid rgba(242,196,196,.5);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .insta-icon {
+      width: 56px; height: 56px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #f9a8d4, #c97a7a, #a855f7);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .insta-icon svg { width: 28px; color: white; }
+
+    .insta-handle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: .5rem;
+    }
+
+    .insta-card p {
+      font-size: .9rem;
+      color: var(--mid);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-insta {
+      background: linear-gradient(135deg, #f9a8d4, #c97a7a);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(201,122,122,.35);
+    }
+
+    .btn-insta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,122,122,.45);
+    }
+
+    /* ── Scheduler ────────────────────────────────── */
+    #scheduler { background: var(--blush-pale); }
+
+    .booksy-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(242,196,196,.4);
+      min-height: 600px;
+      position: relative;
+    }
+
+    .booksy-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: var(--blush-pale);
+      color: var(--mid);
+      font-size: .85rem;
+      letter-spacing: .08em;
+      pointer-events: none;
+      transition: opacity .5s ease;
+    }
+
+    .booksy-loading svg {
+      width: 36px;
+      color: var(--blush-deep);
+      animation: spin 1.4s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .booksy-widget { position: relative; z-index: 1; }
+
+    .booksy-fallback {
+      display: none;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--blush-pale);
+    }
+
+    .booksy-fallback p {
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    /* ── Booking CTA ──────────────────────────────── */
+    #booking {
+      background: linear-gradient(135deg, #e8a0a0 0%, #c97a7a 100%);
+      text-align: center;
+      padding: 6rem 1.5rem;
+    }
+
+    #booking .section-label { color: rgba(255,255,255,.75); }
+    #booking .section-title { color: var(--white); margin-bottom: 1rem; }
+    #booking .section-sub   { color: rgba(255,255,255,.85); margin-bottom: 2.4rem; }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--rose-text);
+      box-shadow: 0 6px 24px rgba(0,0,0,.15);
+    }
+
+    .btn-white:hover {
+      background: var(--cream);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.2);
+    }
+
+    /* ── Contact ──────────────────────────────────── */
+    #contact { background: var(--white); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 960px;
+      margin: 2.5rem auto 0;
+    }
+
+    .contact-card {
+      background: var(--blush-pale);
+      border: 1px solid rgba(242,196,196,.5);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      text-align: center;
+    }
+
+    .contact-card-icon {
+      width: 48px; height: 48px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .contact-card-icon svg { width: 22px; color: var(--rose-text); }
+
+    .contact-card h4 { font-size: 1rem; color: var(--dark); margin-bottom: .4rem; }
+
+    .contact-card p, .contact-card a {
+      font-size: .88rem;
+      color: var(--mid);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .contact-card a:hover { color: var(--rose-text); text-decoration: underline; }
+
+    .contact-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: .85rem;
+      color: var(--mid);
+      font-style: italic;
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: .8rem;
+    }
+
+    footer span { color: var(--blush); }
+
+    /* ── Mobile ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: .9rem 1.2rem; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 1.2rem 1.5rem 1.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--blush);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+
+      section { padding: 3.5rem 1.2rem; }
+      #booking { padding: 4rem 1.2rem; }
+
+      .about-stats { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="#hero">Beauty Stylish</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#instagram">Gallery</a></li>
+      <li><a href="#scheduler">Schedule</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ HERO -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-eyebrow">Natural Makeup Studio · Naperville, IL</span>
+      <h1 class="hero-title"><em>Natural Beauty.</em><br><span>Effortless Glow.</span></h1>
+      <p class="hero-sub">Soft contour and highlight — just enough to accentuate your features, with natural-looking lashes. Not over the top at all.</p>
+      <a href="https://booksy.com/en-us/718895_naperville-stylish_makeup_19311_naperville" target="_blank" rel="noopener" class="btn btn-primary">Book Your Appointment</a>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ SERVICES -->
+  <section id="services">
+    <div class="inner section-center">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">Every look is tailored to you. Prices sourced directly from Booksy.</p>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <p class="service-name">Natural Makeup</p>
+          <p class="service-desc">Soft, skin-forward makeup with contour and highlight just enough to accentuate your features — never heavy or over the top.</p>
+          <div class="service-meta">
+            <span class="service-price">$190</span>
+            <span class="service-duration">40 min</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <p class="service-name">Glam Makeup</p>
+          <p class="service-desc">Full glam for events, prom, or any occasion where you want to turn heads. Includes cut crease and specialty looks.</p>
+          <div class="service-meta">
+            <span class="service-price">$190+</span>
+            <span class="service-duration">1 hr 10 min</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <p class="service-name">Bridal Makeup</p>
+          <p class="service-desc">Natural and glam bridal looks for your most important day. Travel to your venue available for bride and bridal party.</p>
+          <div class="service-meta">
+            <span class="service-price">$440 – $550+</span>
+            <span class="service-duration">1 hr 15 min – 1 hr 30 min</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <p class="service-name">Eyelash Extensions</p>
+          <p class="service-desc">Full sets and fills for a natural-looking flutter that lasts. Applied with precision for comfort and longevity.</p>
+          <div class="service-meta">
+            <span class="service-price">$65 – $180+</span>
+            <span class="service-duration">2 – 2.5 hrs</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          </div>
+          <p class="service-name">Hairstyle</p>
+          <p class="service-desc">Blowouts, updos, and styled looks to complete your overall look for any occasion.</p>
+          <div class="service-meta">
+            <span class="service-price">$50 – $200+</span>
+            <span class="service-duration">40 min – 2.5 hrs</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <p class="service-name">Eyebrows</p>
+          <p class="service-desc">Brow shaping and tinting for a polished, defined look that frames your face beautifully.</p>
+          <div class="service-meta">
+            <span class="service-price">$60 – $80+</span>
+            <span class="service-duration">1 hr 30 min – 1 hr 50 min</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ ABOUT -->
+  <section id="about">
+    <div class="inner section-center">
+      <p class="section-label">Meet Your Artist</p>
+      <h2 class="section-title">Donya Askari</h2>
+
+      <div class="about-inner">
+        <p>
+          Donya is a professional makeup artist and stylist based in downtown Naperville, IL, specializing in bridal, glam, and natural makeup. Her approach is rooted in one idea: <strong>not over the top at all</strong> — soft contour, highlight just enough to accentuate your features, and natural-looking lashes.
+        </p>
+        <p>
+          Clients describe her as <strong>"talented," "amazing,"</strong> and <strong>"knowledgeable and detail oriented."</strong> She works out of Suite LL300 at 25 S Washington St in the heart of downtown Naperville, and offers travel for brides and bridal parties.
+        </p>
+
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-number">5.0</span>
+            <span class="stat-label">Stars on Booksy</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">51</span>
+            <span class="stat-label">Reviews</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">18+</span>
+            <span class="stat-label">Services offered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ INSTAGRAM -->
+  <section id="instagram">
+    <div class="inner section-center">
+      <p class="section-label">The Work</p>
+      <h2 class="section-title">Follow Along</h2>
+      <p class="section-sub">See the latest looks, bridal transformations, and lash work on Instagram.</p>
+
+      <div class="insta-card">
+        <div class="insta-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <p class="insta-handle">@naperville_beauty</p>
+        <p>Bridal looks, glam transformations, lash work, and more — updated regularly.</p>
+        <a href="https://www.instagram.com/naperville_beauty" target="_blank" rel="noopener" class="btn btn-insta">View on Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ SCHEDULER -->
+  <section id="scheduler">
+    <div class="inner section-center">
+      <p class="section-label">Book Online</p>
+      <h2 class="section-title">Schedule Your Appointment</h2>
+      <p class="section-sub">Pick your service and a time that works for you — powered by Booksy.</p>
+
+      <div class="booksy-wrap">
+        <div class="booksy-loading" id="booksyLoading">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Loading scheduler…
+        </div>
+
+        <div class="booksy-widget" data-id="718895" data-country="us" data-lang="en-US"></div>
+
+        <div class="booksy-fallback" id="booksyFallback">
+          <p>Having trouble loading the scheduler? Book directly on Booksy in one click.</p>
+          <a href="https://booksy.com/en-us/718895_naperville-stylish_makeup_19311_naperville" target="_blank" rel="noopener" class="btn btn-primary">Open Booksy &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ BOOKING CTA -->
+  <section id="booking">
+    <div class="inner section-center">
+      <p class="section-label">Ready?</p>
+      <h2 class="section-title">Book with Donya</h2>
+      <p class="section-sub">Schedule online through Booksy — 5.0 stars, 51 reviews, and counting.</p>
+      <a href="https://booksy.com/en-us/718895_naperville-stylish_makeup_19311_naperville" target="_blank" rel="noopener" class="btn btn-white">Book on Booksy &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ CONTACT -->
+  <section id="contact">
+    <div class="inner section-center">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Contact & Location</h2>
+
+      <div class="contact-inner">
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <h4>Phone</h4>
+          <a href="tel:6303591279">(630) 359-1279</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h4>Location</h4>
+          <p>25 S Washington St, Suite LL300<br>Naperville, IL 60540</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="1.5"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h4>Instagram</h4>
+          <a href="https://www.instagram.com/naperville_beauty" target="_blank" rel="noopener">@naperville_beauty</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h4>Book Online</h4>
+          <a href="https://booksy.com/en-us/718895_naperville-stylish_makeup_19311_naperville" target="_blank" rel="noopener">Schedule via Booksy</a>
+        </div>
+
+      </div>
+
+      <p class="contact-note">Located in the <strong>lower level</strong> (Suite LL300) of 25 S Washington St — downtown Naperville.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ FOOTER -->
+  <footer>
+    <p>&copy; 2024 <span>Beauty Stylish</span> &nbsp;&middot;&nbsp; 25 S Washington St Suite LL300, Naperville, IL &nbsp;&middot;&nbsp; (630) 359-1279</p>
+    <p style="margin-top:.4rem; font-size:.72rem; opacity:.6;">Natural Makeup Studio · Downtown Naperville · <a href="https://www.instagram.com/naperville_beauty" target="_blank" rel="noopener" style="color:rgba(255,255,255,.4);">@naperville_beauty</a></p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════ SCRIPTS -->
+  <script>
+    // Booksy widget loader
+    (function () {
+      var loading  = document.getElementById('booksyLoading');
+      var fallback = document.getElementById('booksyFallback');
+      var widget   = document.querySelector('.booksy-widget');
+
+      var observer = new MutationObserver(function (mutations) {
+        if (mutations.some(function (m) { return m.addedNodes.length > 0; })) {
+          loading.style.opacity = '0';
+          setTimeout(function () { loading.style.display = 'none'; }, 500);
+          observer.disconnect();
+        }
+      });
+      if (widget) observer.observe(widget, { childList: true, subtree: true });
+
+      setTimeout(function () {
+        if (widget && !widget.querySelector('iframe, [class*="booksy"]')) {
+          loading.style.display  = 'none';
+          fallback.style.display = 'block';
+        }
+      }, 8000);
+
+      var s = document.createElement('script');
+      s.id  = 'booksy-widget-code';
+      s.src = 'https://booksy.com/widget/code.js';
+      s.async = true;
+      s.onerror = function () {
+        loading.style.display  = 'none';
+        fallback.style.display = 'block';
+      };
+      document.body.appendChild(s);
+    })();
+
+    // Nav shadow on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+
+</body>
+</html>
